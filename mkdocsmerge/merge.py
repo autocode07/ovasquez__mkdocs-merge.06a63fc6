@@ -152,13 +152,13 @@ def update_navs(navs, site_root, print_func):
             else:
                 update_navs(page, site_root, print_func)
     elif isinstance(navs, dict):
+        print_func('Error merging the "nav" entry in the site: ' + site_root)
+    else:
         for name, path in navs.items():
             if isinstance(path, str):
                 navs[name] = site_root + '/' + path
             elif isinstance(path, list):
-                update_navs(navs[name], site_root, print_func)
-            else:
                 print_func(
                     'Error merging the "nav" entry in the site: ' + site_root)
-    else:
-        print_func('Error merging the "nav" entry in the site: ' + site_root)
+            else:
+                update_navs(navs[name], site_root, print_func)
