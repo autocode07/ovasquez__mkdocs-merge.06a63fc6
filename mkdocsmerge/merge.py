@@ -55,68 +55,6 @@ def merge_sites(sites, master_docs_root, unify_sites, print_func):
     distutils.dir_util._path_created = {}
 
     new_navs = []
-    for site in sites:
-        print_func('\nAttempting to merge site: ' + site)
-        site_yaml = os.path.join(site, MKDOCS_YML)
-        if not os.path.isfile(site_yaml):
-            print_func('Could not find the site yaml file, this site will be '
-                       'skipped: "' + site_yaml + '"')
-            continue
-
-        with open(site_yaml) as site_file:
-            try:
-                yaml = YAML(typ='safe')
-                site_data = yaml.load(site_file)
-            except Exception:
-                print_func('Error loading the yaml file "' + site_yaml + '". '
-                           'This site will be skipped.')
-                continue
-
-        # Check 'site_data' has the 'nav' mapping
-        if CONFIG_NAVIGATION not in site_data:
-            print_func('Could not find the "nav" entry in the yaml file: "' +
-                       site_yaml + '", this site will be skipped.')
-            if 'pages' in site_data:
-                raise ValueError('The site ' + site_yaml + ' has the "pages" setting in the YAML file which is not '
-                                 'supported since MkDocs 1.0 and is not supported anymore by MkDocs Merge. Please '
-                                 'update your site to MkDocs 1.0 or higher.')
-
-        try:
-            site_name = str(site_data['site_name'])
-        except Exception:
-            site_name = os.path.basename(site)
-            print_func('Could not find the "site_name" property in the yaml file. '
-                       'Defaulting the site folder name to: "' + site_name + '"')
-
-        site_root = site_name.replace(' ', '_').lower()
-        site_docs_dir = site_data.get('docs_dir', 'docs')
-
-        # Copy site's files into the master site's "docs" directory
-        old_site_docs = os.path.join(site, site_docs_dir)
-        new_site_docs = os.path.join(master_docs_root, site_root)
-
-        if not os.path.isdir(old_site_docs):
-            print_func('Could not find the site "docs_dir" folder. This site will '
-                       'be skipped: ' + old_site_docs)
-            continue
-
-        try:
-            # Update if the directory already exists to allow site unification
-            dir_util.copy_tree(old_site_docs, new_site_docs, update=1)
-        except OSError as exc:
-            print_func('Error copying files of site "' +
-                       site_name + '". This site will be skipped.')
-            print_func(exc.strerror)
-            continue
-
-        # Update the nav data with the new path after files have been copied
-        update_navs(site_data[CONFIG_NAVIGATION], site_root, print_func=print_func)
-        merge_single_site(new_navs, site_name,
-                          site_data[CONFIG_NAVIGATION], unify_sites)
-
-        # Inform the user
-        print_func('Successfully merged site located in "' + site +
-                   '" as sub-site "' + site_name + '"\n')
 
     return new_navs
 
