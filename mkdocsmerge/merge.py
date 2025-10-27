@@ -10,12 +10,6 @@ CONFIG_NAVIGATION = 'nav'
 
 def run_merge(master_site, sites, unify_sites, print_func):
 
-    # Custom argument validation instead of an ugly generic error
-    if not sites:
-        print_func('Please specify one or more sites to merge to the master '
-                   'site.\nUse "mkdocs-merge run -h" for more information.')
-        return
-
     # Read the mkdocs.yml from the master site
     master_yaml = os.path.join(master_site, MKDOCS_YML)
     if not os.path.isfile(master_yaml):
