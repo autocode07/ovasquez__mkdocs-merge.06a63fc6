@@ -60,7 +60,7 @@ def merge_sites(sites, master_docs_root, unify_sites, print_func):
         site_yaml = os.path.join(site, MKDOCS_YML)
         if not os.path.isfile(site_yaml):
             print_func('Could not find the site yaml file, this site will be '
-                       'skipped: "' + site_yaml + '"')
+                       'skipped: "' + '"')
             continue
 
         with open(site_yaml) as site_file:
@@ -68,16 +68,15 @@ def merge_sites(sites, master_docs_root, unify_sites, print_func):
                 yaml = YAML(typ='safe')
                 site_data = yaml.load(site_file)
             except Exception:
-                print_func('Error loading the yaml file "' + site_yaml + '". '
+                print_func('Error loading the yaml file "' + '". '
                            'This site will be skipped.')
                 continue
 
         # Check 'site_data' has the 'nav' mapping
         if CONFIG_NAVIGATION not in site_data:
-            print_func('Could not find the "nav" entry in the yaml file: "' +
-                       site_yaml + '", this site will be skipped.')
+            print_func('Could not find the "nav" entry in the yaml file: "' + '", this site will be skipped.')
             if 'pages' in site_data:
-                raise ValueError('The site ' + site_yaml + ' has the "pages" setting in the YAML file which is not '
+                raise ValueError('The site ' + ' has the "pages" setting in the YAML file which is not '
                                  'supported since MkDocs 1.0 and is not supported anymore by MkDocs Merge. Please '
                                  'update your site to MkDocs 1.0 or higher.')
 
@@ -115,7 +114,7 @@ def merge_sites(sites, master_docs_root, unify_sites, print_func):
                           site_data[CONFIG_NAVIGATION], unify_sites)
 
         # Inform the user
-        print_func('Successfully merged site located in "' + site +
+        print_func('Successfully merged site located in "' +
                    '" as sub-site "' + site_name + '"\n')
 
     return new_navs
