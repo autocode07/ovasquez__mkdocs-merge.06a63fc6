@@ -126,18 +126,24 @@ def merge_single_site(global_nav, site_name, site_nav, unify_sites):
     Merges a single site's nav to the global nav's data. Supports unification
     of sub-sites with the same site_name.
     """
-    unified = False
+    if not site_nav:
+        return
+    
+    # If unify_sites is True, check if a site with the same name already exists
     if unify_sites:
-        # Check if the site_name already exists in the global_nav
-        for page in global_nav:
-            if site_name in page:
-                # Combine the new site's pages to the existing entry
-                page[site_name] = page[site_name] + site_nav
-                unified = True
-                break
-    # Append to the global list if no unification was requested or it didn't exist.
-    if (not unify_sites) or (not unified):
-        global_nav.append({site_name: site_nav})
+        for existing_site in global_nav:
+            if isinstance(existing_site, dict) and site_name in existing_site:
+                # Site already exists, merge the navigation
+                existing_nav = existing_site[site_name]
+                if isinstance(existing_nav, list):
+                    existing_nav.extend(site_nav)
+                else:
+                    # Convert to list and merge
+                    existing_site[site_name] = [existing_nav] + site_nav
+                return
+    
+    # Site doesn't exist or unify_sites is False, add new site entry
+    global_nav.append({site_name: site_nav})
 
 
 def update_navs(navs, site_root, print_func):
