@@ -9,39 +9,36 @@ CONFIG_NAVIGATION = 'nav'
 
 
 def run_merge(master_site, sites, unify_sites, print_func):
-
-    # Custom argument validation instead of an ugly generic error
-    if not sites:
-        print_func('Please specify one or more sites to merge to the master '
-                   'site.\nUse "mkdocs-merge run -h" for more information.')
-        return
-
-    # Read the mkdocs.yml from the master site
-    master_yaml = os.path.join(master_site, MKDOCS_YML)
-    if not os.path.isfile(master_yaml):
-        print_func('Could not find the master site yml file, '
-                   'make sure it exists: ' + master_yaml)
-        return None
-
-    # Round-trip yaml loader to preserve formatting and comments
-    yaml = YAML()
-    with open(master_yaml) as master_file:
+    """TODO: Implement this function"""
+    # Load the master site's mkdocs.yml
+    master_yaml_path = os.path.join(master_site, MKDOCS_YML)
+    
+    if not os.path.isfile(master_yaml_path):
+        raise FileNotFoundError(f'Could not find master site yaml file: "{master_yaml_path}"')
+    
+    with open(master_yaml_path) as master_file:
+        yaml = YAML()
+        yaml.preserve_quotes = True
         master_data = yaml.load(master_file)
-
+    
+    # Get the master site's docs directory
     master_docs_dir = master_data.get('docs_dir', 'docs')
     master_docs_root = os.path.join(master_site, master_docs_dir)
-
-    # Get all site's navigation pages and copy their files
+    
+    # Merge all the sites
     new_navs = merge_sites(sites, master_docs_root, unify_sites, print_func)
-
-    # then add them to the master nav section
-    master_data[CONFIG_NAVIGATION] += new_navs
-
-    # Rewrite the master's mkdocs.yml
-    with open(master_yaml, 'w') as master_file:
+    
+    # Update the master site's navigation
+    if CONFIG_NAVIGATION not in master_data:
+        master_data[CONFIG_NAVIGATION] = []
+    
+    master_data[CONFIG_NAVIGATION].extend(new_navs)
+    
+    # Save the updated master yaml
+    with open(master_yaml_path, 'w') as master_file:
         yaml.dump(master_data, master_file)
-
-    return master_data
+    
+    print_func(f'Successfully merged {len(new_navs)} sites into master site: {master_site}')
 
 
 def merge_sites(sites, master_docs_root, unify_sites, print_func):
