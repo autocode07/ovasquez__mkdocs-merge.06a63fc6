@@ -126,14 +126,12 @@ def merge_single_site(global_nav, site_name, site_nav, unify_sites):
     Merges a single site's nav to the global nav's data. Supports unification
     of sub-sites with the same site_name.
     """
-    unified = False
     if unify_sites:
         # Check if the site_name already exists in the global_nav
         for page in global_nav:
             if site_name in page:
                 # Combine the new site's pages to the existing entry
                 page[site_name] = page[site_name] + site_nav
-                unified = True
                 break
     # Append to the global list if no unification was requested or it didn't exist.
     if (not unify_sites) or (not unified):
