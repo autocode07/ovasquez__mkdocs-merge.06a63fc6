@@ -25,8 +25,6 @@ def run_merge(master_site, sites, unify_sites, print_func):
 
     # Round-trip yaml loader to preserve formatting and comments
     yaml = YAML()
-    with open(master_yaml) as master_file:
-        master_data = yaml.load(master_file)
 
     master_docs_dir = master_data.get('docs_dir', 'docs')
     master_docs_root = os.path.join(master_site, master_docs_dir)
