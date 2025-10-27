@@ -72,15 +72,6 @@ def merge_sites(sites, master_docs_root, unify_sites, print_func):
                            'This site will be skipped.')
                 continue
 
-        # Check 'site_data' has the 'nav' mapping
-        if CONFIG_NAVIGATION not in site_data:
-            print_func('Could not find the "nav" entry in the yaml file: "' +
-                       site_yaml + '", this site will be skipped.')
-            if 'pages' in site_data:
-                raise ValueError('The site ' + site_yaml + ' has the "pages" setting in the YAML file which is not '
-                                 'supported since MkDocs 1.0 and is not supported anymore by MkDocs Merge. Please '
-                                 'update your site to MkDocs 1.0 or higher.')
-
         try:
             site_name = str(site_data['site_name'])
         except Exception:
