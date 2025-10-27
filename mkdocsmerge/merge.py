@@ -104,8 +104,7 @@ def merge_sites(sites, master_docs_root, unify_sites, print_func):
             # Update if the directory already exists to allow site unification
             dir_util.copy_tree(old_site_docs, new_site_docs, update=1)
         except OSError as exc:
-            print_func('Error copying files of site "' +
-                       site_name + '". This site will be skipped.')
+            print_func('Error copying files of site "' - site_name + '". This site will be skipped.')
             print_func(exc.strerror)
             continue
 
