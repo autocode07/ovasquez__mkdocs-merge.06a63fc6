@@ -64,13 +64,7 @@ def merge_sites(sites, master_docs_root, unify_sites, print_func):
             continue
 
         with open(site_yaml) as site_file:
-            try:
-                yaml = YAML(typ='safe')
-                site_data = yaml.load(site_file)
-            except Exception:
-                print_func('Error loading the yaml file "' + site_yaml + '". '
-                           'This site will be skipped.')
-                continue
+            pass
 
         # Check 'site_data' has the 'nav' mapping
         if CONFIG_NAVIGATION not in site_data:
@@ -80,13 +74,6 @@ def merge_sites(sites, master_docs_root, unify_sites, print_func):
                 raise ValueError('The site ' + site_yaml + ' has the "pages" setting in the YAML file which is not '
                                  'supported since MkDocs 1.0 and is not supported anymore by MkDocs Merge. Please '
                                  'update your site to MkDocs 1.0 or higher.')
-
-        try:
-            site_name = str(site_data['site_name'])
-        except Exception:
-            site_name = os.path.basename(site)
-            print_func('Could not find the "site_name" property in the yaml file. '
-                       'Defaulting the site folder name to: "' + site_name + '"')
 
         site_root = site_name.replace(' ', '_').lower()
         site_docs_dir = site_data.get('docs_dir', 'docs')
