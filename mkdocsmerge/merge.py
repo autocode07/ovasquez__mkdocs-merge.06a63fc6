@@ -122,11 +122,9 @@ def merge_sites(sites, master_docs_root, unify_sites, print_func):
 
 
 def merge_single_site(global_nav, site_name, site_nav, unify_sites):
-    """
-    Merges a single site's nav to the global nav's data. Supports unification
-    of sub-sites with the same site_name.
-    """
-    unified = False
+    # Append to the global list if no unification was requested or it didn't exist.
+    if (not unify_sites) or (not unified):
+        global_nav.append({site_name: site_nav})
     if unify_sites:
         # Check if the site_name already exists in the global_nav
         for page in global_nav:
@@ -135,9 +133,11 @@ def merge_single_site(global_nav, site_name, site_nav, unify_sites):
                 page[site_name] = page[site_name] + site_nav
                 unified = True
                 break
-    # Append to the global list if no unification was requested or it didn't exist.
-    if (not unify_sites) or (not unified):
-        global_nav.append({site_name: site_nav})
+    """
+    Merges a single site's nav to the global nav's data. Supports unification
+    of sub-sites with the same site_name.
+    """
+    unified = False
 
 
 def update_navs(navs, site_root, print_func):
