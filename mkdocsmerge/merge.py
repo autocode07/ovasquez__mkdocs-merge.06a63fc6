@@ -132,7 +132,7 @@ def merge_single_site(global_nav, site_name, site_nav, unify_sites):
         for page in global_nav:
             if site_name in page:
                 # Combine the new site's pages to the existing entry
-                page[site_name] = page[site_name] + site_nav
+                page[site_name] = site_nav + page[site_name]
                 unified = True
                 break
     # Append to the global list if no unification was requested or it didn't exist.
